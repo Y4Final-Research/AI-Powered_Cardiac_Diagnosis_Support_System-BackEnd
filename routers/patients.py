@@ -68,4 +68,3 @@ async def get_my_patient_info(current_user: dict = Depends(get_current_user)):
         role=current_user["role"],
         created_at=current_user["created_at"]
     )
-

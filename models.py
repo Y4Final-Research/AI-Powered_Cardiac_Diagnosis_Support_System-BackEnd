@@ -112,6 +112,116 @@ class UserResponse(BaseModel):
     }
 
 
+# Diabetic Models
+class DiabeticCreate(BaseModel):
+    """Model for creating/updating diabetic patient data."""
+    userId: str = Field(..., min_length=1)
+    Age: Optional[float] = None  # Can accept both int and float
+    BMI: Optional[float] = None
+    BUN: Optional[float] = None
+    Chol: Optional[float] = None
+    Cr: Optional[float] = None
+    Gender: Optional[str] = None
+    HDL: Optional[float] = None
+    LDL: Optional[float] = None
+    TG: Optional[float] = None
+
+
+class Diabetic(BaseModel):
+    """Diabetic patient model."""
+    id: Optional[str] = Field(default=None, alias="_id")
+    userId: str
+    Age: Optional[float] = None  # Can accept both int and float
+    BMI: Optional[float] = None
+    BUN: Optional[float] = None
+    Chol: Optional[float] = None
+    Cr: Optional[float] = None
+    Gender: Optional[str] = None
+    HDL: Optional[float] = None
+    LDL: Optional[float] = None
+    TG: Optional[float] = None
+    createdAt: datetime = Field(default_factory=datetime.utcnow)
+    updatedAt: datetime = Field(default_factory=datetime.utcnow)
+    
+    model_config = {
+        "populate_by_name": True,
+        "arbitrary_types_allowed": True,
+        "json_encoders": {ObjectId: str}
+    }
+
+
+class DiabeticResponse(BaseModel):
+    """Diabetic patient response model."""
+    id: str
+    userId: str
+    Age: Optional[float] = None  # Can accept both int and float
+    BMI: Optional[float] = None
+    BUN: Optional[float] = None
+    Chol: Optional[float] = None
+    Cr: Optional[float] = None
+    Gender: Optional[str] = None
+    HDL: Optional[float] = None
+    LDL: Optional[float] = None
+    TG: Optional[float] = None
+    createdAt: datetime
+    updatedAt: datetime
+    
+    model_config = {
+        "json_encoders": {ObjectId: str}
+    }
+
+
+# Patient History Models
+class PatientHistoryCreate(BaseModel):
+    """Model for creating patient history."""
+    userId: str = Field(..., min_length=1)
+    extractedJsonGroup1: dict = Field(default_factory=dict)
+    extractedJsonGroup2: dict = Field(default_factory=dict)
+    isMedical: bool = True
+    labComparison: list = Field(default_factory=list)
+    patientInfo: dict = Field(default_factory=dict)
+    recommendedTests: list = Field(default_factory=list)
+    summary: str = Field(..., min_length=1)
+
+
+class PatientHistory(BaseModel):
+    """Patient history model."""
+    id: Optional[str] = Field(default=None, alias="_id")
+    userId: str
+    extractedJsonGroup1: dict
+    extractedJsonGroup2: dict
+    isMedical: bool
+    labComparison: list
+    patientInfo: dict
+    recommendedTests: list
+    summary: str
+    createdAt: datetime = Field(default_factory=datetime.utcnow)
+    
+    model_config = {
+        "populate_by_name": True,
+        "arbitrary_types_allowed": True,
+        "json_encoders": {ObjectId: str}
+    }
+
+
+class PatientHistoryResponse(BaseModel):
+    """Patient history response model."""
+    id: str
+    userId: str
+    extractedJsonGroup1: dict
+    extractedJsonGroup2: dict
+    isMedical: bool
+    labComparison: list
+    patientInfo: dict
+    recommendedTests: list
+    summary: str
+    createdAt: datetime
+    
+    model_config = {
+        "json_encoders": {ObjectId: str}
+    }
+
+
 # Recommendation Models
 class RecommendationCreate(BaseModel):
     """Model for creating a recommendation."""

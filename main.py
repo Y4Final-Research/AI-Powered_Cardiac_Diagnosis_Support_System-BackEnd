@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
 from database import connect_to_mongo, close_mongo_connection, get_database, mongodb
 from config import settings
-from routers import auth, patients, recommendations
+from routers import auth, patients, recommendations, patient_history, diabetic
 import logging
 
 # Configure logging
@@ -44,6 +44,8 @@ app.add_middleware(
 app.include_router(auth.router)
 app.include_router(patients.router)
 app.include_router(recommendations.router)
+app.include_router(patient_history.router)
+app.include_router(diabetic.router)
 
 @app.get("/")
 async def root():
@@ -120,7 +122,6 @@ if __name__ == "__main__":
     uvicorn.run(
         "main:app",
         host="0.0.0.0",
-        port=8081,
+        port=8080,
         reload=settings.DEBUG
     )
-
