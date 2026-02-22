@@ -171,6 +171,75 @@ class DiabeticResponse(BaseModel):
     }
 
 
+# Heart Models
+class HeartCreate(BaseModel):
+    """Model for creating/updating heart patient data."""
+    userId: str = Field(..., min_length=1)
+    age: Optional[float] = None  # Can accept both int and float
+    ca: Optional[float] = None
+    chol: Optional[float] = None
+    cp: Optional[float] = None
+    exang: Optional[float] = None
+    fbs: Optional[float] = None
+    oldpeak: Optional[float] = None
+    restecg: Optional[float] = None
+    sex: Optional[float] = None
+    slope: Optional[float] = None
+    thal: Optional[float] = None
+    thalach: Optional[float] = None
+    trestbps: Optional[float] = None
+
+
+class Heart(BaseModel):
+    """Heart patient model."""
+    id: Optional[str] = Field(default=None, alias="_id")
+    userId: str
+    age: Optional[float] = None  # Can accept both int and float
+    ca: Optional[float] = None
+    chol: Optional[float] = None
+    cp: Optional[float] = None
+    exang: Optional[float] = None
+    fbs: Optional[float] = None
+    oldpeak: Optional[float] = None
+    restecg: Optional[float] = None
+    sex: Optional[float] = None
+    slope: Optional[float] = None
+    thal: Optional[float] = None
+    thalach: Optional[float] = None
+    trestbps: Optional[float] = None
+    createdAt: datetime = Field(default_factory=datetime.utcnow)
+    updatedAt: datetime = Field(default_factory=datetime.utcnow)
+    
+    model_config = {
+        "populate_by_name": True,
+        "arbitrary_types_allowed": True,
+        "json_encoders": {ObjectId: str}
+    }
+
+
+class HeartResponse(BaseModel):
+    """Heart patient response model."""
+    id: str
+    userId: str
+    age: Optional[float] = None  # Can accept both int and float
+    ca: Optional[float] = None
+    chol: Optional[float] = None
+    cp: Optional[float] = None
+    exang: Optional[float] = None
+    fbs: Optional[float] = None
+    oldpeak: Optional[float] = None
+    restecg: Optional[float] = None
+    sex: Optional[float] = None
+    slope: Optional[float] = None
+    thal: Optional[float] = None
+    thalach: Optional[float] = None
+    trestbps: Optional[float] = None
+    createdAt: datetime
+    updatedAt: datetime
+    
+    model_config = {
+        "json_encoders": {ObjectId: str}
+    }
 # Patient History Models
 class PatientHistoryCreate(BaseModel):
     """Model for creating patient history."""
